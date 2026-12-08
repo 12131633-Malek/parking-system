@@ -1,0 +1,267 @@
+.dashboard-page {
+  padding-block: clamp(1.75rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4rem);
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  min-height: 12rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: 1.125rem;
+  color: white;
+  background: #10284e;
+  background-image:
+    linear-gradient(90deg, #10284e 20%, rgba(16, 40, 78, 0.85) 55%, rgba(16, 40, 78, 0.48) 100%),
+    url('../assets/parking-entry.png');
+  background-size: cover;
+  background-position: center 58%;
+}
+
+.dashboard-header h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.dashboard-header p {
+  margin-top: 0.65rem;
+  color: #e1eafa;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-header .dashboard-book {
+  color: #173970;
+  background: white;
+}
+
+.dashboard-book:hover { background: #eaf2ff; }
+.dashboard-book:focus-visible { outline-color: white; }
+
+.dashboard-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.5rem, 2vw, 1.25rem);
+  margin: clamp(0.75rem, 2vw, 1.25rem) 0;
+}
+
+.dashboard-stat,
+.dashboard-panel {
+  min-width: 0;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: white;
+}
+
+.dashboard-stat {
+  padding-inline: clamp(0.6rem, 2.5vw, 1.5rem);
+}
+
+.dashboard-stat dt,
+.dashboard-account dt {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.dashboard-stat dd {
+  margin: 0.3rem 0 0;
+  color: var(--color-ink);
+  font-size: 1.75rem;
+  font-weight: 650;
+}
+
+.dashboard-summary .dashboard-stat:first-child dd {
+  color: var(--color-primary-hover);
+}
+
+.dashboard-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 18rem);
+  align-items: start;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.dashboard-panel h2 {
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.dashboard-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.dashboard-filter {
+  position: relative;
+}
+
+.dashboard-filter select {
+  appearance: none;
+  min-height: 2.5rem;
+  padding: 0.5rem 2rem 0.5rem 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+  color: var(--color-ink);
+  background: #fafcff;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.dashboard-filter::after {
+  content: '';
+  position: absolute;
+  right: 0.85rem;
+  top: 0.95rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border: solid var(--color-muted);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.dashboard-filter select:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.dashboard-reservations {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dashboard-reservation {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.875rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.dashboard-reservation:last-child { padding-bottom: 0; }
+
+.dashboard-space {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.625rem;
+  color: var(--color-primary-hover);
+  background: #edf4ff;
+  font-weight: 700;
+}
+
+.dashboard-visit h3,
+.dashboard-empty h3 {
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.dashboard-visit p {
+  margin-top: 0.25rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.dashboard-reservation-end {
+  display: grid;
+  justify-items: end;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+}
+
+.dashboard-status {
+  padding: 0.3rem 0.6rem;
+  border-radius: 1rem;
+  color: #425775;
+  background: #edf1f7;
+  font-weight: 650;
+}
+
+.dashboard-status--upcoming,
+.dashboard-status--in-progress {
+  color: #166534;
+  background: #e8f6ed;
+}
+
+.dashboard-status--cancelled {
+  color: #9f1239;
+  background: #fff1f2;
+}
+
+.dashboard-details-link {
+  color: var(--color-primary-hover);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.dashboard-empty {
+  padding: 1.5rem 1rem;
+  border: 1px dashed #cbd8eb;
+  border-radius: 0.75rem;
+  background: #f8fbff;
+  text-align: center;
+}
+
+.dashboard-empty h3 + p { margin-top: 0.4rem; }
+.dashboard-empty p { color: var(--color-muted); line-height: 1.6; }
+
+.dashboard-account dl {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0 0;
+}
+
+.dashboard-account dd {
+  margin: 0.35rem 0 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-plate {
+  display: inline-block;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.375rem;
+  background: #f1f6fd;
+}
+
+@media (max-width: 780px) {
+  .dashboard-content { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .dashboard-header {
+    background-image:
+      linear-gradient(90deg, rgba(16, 40, 78, 0.96), rgba(16, 40, 78, 0.73)),
+      url('../assets/parking-entry.png');
+  }
+
+  .dashboard-reservation {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .dashboard-reservation-end {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .dashboard-details-link { margin-left: auto; }
+}

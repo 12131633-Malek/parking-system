@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import ParkingSpace from '../components/ParkingSpace'
 import ReservationConflictNotice from '../components/ReservationConflictNotice'
+import SectionLink from '../components/SectionLink'
 import TimeRangeFields from '../components/TimeRangeFields'
 import { findConflictingReservation, getBookingStartError, getPeriodError, updateVisitPeriod } from '../utils/booking'
 import './ParkingMap.css'
@@ -162,7 +163,7 @@ function ParkingMap({ draft, onDraftChange, parkingSpaces, reservations, isSigne
             {bookingError || bookingConflict ? (
               <>
                 <p className="selection-error">{bookingError || 'You already have a reservation during this visit.'}</p>
-                <a href="#visit-date" className="button button-primary selection-action">Change visit time</a>
+                <SectionLink target="visit-date" className="button button-primary selection-action">Change visit time</SectionLink>
               </>
             ) : selectedSpace ? (
               <Link

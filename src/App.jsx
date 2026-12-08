@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Link, Navigate, Route, Routes, useMatch, useNavigate } from 'react-router'
+import { Link, Navigate, Route, Routes, useLocation, useMatch, useNavigate } from 'react-router'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import AuthForm from './components/AuthForm'
+import SectionLink from './components/SectionLink'
 import ParkingMap from './pages/ParkingMap'
 import BookingReview from './pages/BookingReview'
 import BookingConfirmation from './pages/BookingConfirmation'
@@ -32,6 +33,7 @@ function loadSession() {
 
 function App() {
   const navigate = useNavigate()
+  const { hash, key } = useLocation()
   const isAdminRoute = useMatch('/admin/*')
   const [bookingDraft, setBookingDraft] = useState({
     date: defaultVisitDate,
@@ -48,6 +50,16 @@ function App() {
     ? reservations.filter((reservation) => reservation.email === activeAccountEmail)
     : []
   const overlappingReservation = findOverlappingReservation(bookingDraft, myReservations)
+
+  useEffect(() => {
+    if (!hash) return
+    const target = document.getElementById(hash.slice(1))
+    if (!target) return
+
+    if (target.tabIndex < 0 && !target.hasAttribute('tabindex')) target.tabIndex = -1
+    target.focus({ preventScroll: true })
+    target.scrollIntoView()
+  }, [hash, key])
 
   useEffect(() => {
     try {
@@ -228,7 +240,7 @@ function App() {
 
   return (
     <>
-      <a className="skip-link" href="#main-content">Skip to content</a>
+      <SectionLink className="skip-link" target="main-content">Skip to content</SectionLink>
       {!isAdminRoute && <Navbar isSignedIn={Boolean(activeAccount)} onSignOut={handleSignOut} />}
 
       <Routes>

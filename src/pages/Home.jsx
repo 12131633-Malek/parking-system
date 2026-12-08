@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import SectionLink from '../components/SectionLink'
 
 const steps = [
   {
@@ -40,9 +41,9 @@ function Home() {
               <Link to="/parking" className="button button-primary">
                 View parking spaces <span aria-hidden="true">↗</span>
               </Link>
-              <a href="#how-it-works" className="text-link">
+              <SectionLink target="how-it-works" className="text-link">
                 How it works <span aria-hidden="true">↓</span>
-              </a>
+              </SectionLink>
             </div>
             <p className="hero-note">
               <span className="check-mark" aria-hidden="true">✓</span>
